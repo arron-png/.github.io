@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jackery日本｜亚马逊高级营销咨询服务·利弊深度分析（可编辑版）</title>
+    <style>
+        /* ----- 全局样式与打印优化（与之前一致，微调工具栏）----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: #ffffff;
+            color: #1e2b3c;
+            line-height: 1.5;
+            font-size: 15px;
+            position: relative;
+        }
+
+        /* 可编辑工具栏 */
+        .editor-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: #1e2b3c;
+            padding: 10px 24px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #ff9900;
+            flex-wrap: wrap;
+        }
+        .editor-toolbar button {
+            background: #ff9900;
+            border: none;
+            color: #0f1a26;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 1px solid #e58900;
+            transition: all 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .editor-toolbar button:hover {
+            background: #ffad33;
+            transform: scale(1.02);
+        }
+        .editor-toolbar button.outline {
+            background: transparent;
+            color: white;
+            border: 1px solid #ff9900;
+        }
+        .editor-toolbar .status-indicator {
+            color: #bdd3e6;
+            font-size: 0.9rem;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .edit-mode-badge {
+            background: #2e4a6b;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* A4文档容器 */
+        .document {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 2.5rem 2.8rem;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.03);
+            border-radius: 8px;
+        }
+
+        /* 打印时隐藏工具栏 */
+        @media print {
+            .editor-toolbar {
+                display: none !important;
+            }
+            body {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .document {
+                box-shadow: none;
+                padding: 1.8cm 2cm;
+                max-width: 100%;
+                margin: 0;
+                border-radius: 0;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+            .no-break-inside, .avoid-break, table, .card, .pro-card, .con-card, .highlight-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            h1, h2, h3, h4 {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+            tr, tbody {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .badge, th, .highlight-box, .pro-card, .con-card {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* 标题体系 */
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #0f1a26;
+            margin-bottom: 0.5rem;
+            border-bottom: 4px solid #ff9900;
+            padding-bottom: 0.8rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #4a617c;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin: 2rem 0 1.2rem 0;
+            color: #1e3a5f;
+            border-left: 8px solid #ff9900;
+            padding-left: 1.2rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem 0;
+            color: #2c3e50;
+        }
+
+        h4 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 1.2rem 0 0.3rem;
+            color: #1f3a4b;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 6px solid #ff9900;
+            padding: 1.5rem 2rem;
+            margin: 1.8rem 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.2rem 0;
+        }
+
+        .pro-card {
+            background: #f2f9f0;
+            border-radius: 18px;
+            padding: 1.6rem 1.8rem;
+            border: 1px solid #cde3d2;
+        }
+
+        .con-card {
+            background: #fff6f0;
+            border-radius: 18px;
+            padding: 1.6rem 1.8rem;
+            border: 1px solid #fadbc8;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.8rem;
+        }
+
+        .badge-pro {
+            background: #1f7a4c;
+        }
+
+        .badge-con {
+            background: #b13e3e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+            font-weight: 600;
+            padding: 14px 16px;
+            text-align: left;
+            border-right: 1px solid #345173;
+        }
+        th:last-child { border-right: none; }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        ul, ol {
+            padding-left: 1.8rem;
+            margin: 0.8rem 0;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        li strong {
+            color: #1e3a5f;
+        }
+
+        .bullet-arrow {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .bullet-arrow li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.7rem;
+        }
+        .bullet-arrow li::before {
+            content: "▹";
+            color: #ff9900;
+            font-weight: bold;
+            position: absolute;
+            left: 0.2rem;
+        }
+
+        .stat-highlight {
+            background: #ffeed9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #b85b00;
+        }
+
+        .footnote {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 1.2rem;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 1rem;
+        }
+
+        .value-prop {
+            background: #1e3a5f0c;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin: 1.2rem 0;
+        }
+
+        @media (max-width: 700px) {
+            .document { padding: 1.2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .editor-toolbar { justify-content: center; }
+            .status-indicator { margin-left: 0; }
+        }
+
+        /* 编辑模式提示 */
+        [contenteditable="true"] {
+            outline: 2px dashed #ff9900;
+            outline-offset: 4px;
+        }
+        .document[contenteditable="true"] {
+            background: #fffdf9;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 固定工具栏：可编辑控制 + 保存功能 -->
+<div class="editor-toolbar">
+    <button id="toggleEditBtn" title="点击后可直接修改文档文字/数据">✏️ 启用编辑</button>
+    <button id="saveHtmlBtn" class="outline" title="将当前编辑后的内容保存为HTML文件">💾 保存本地副本</button>
+    <button id="printViewBtn" class="outline" onclick="window.print();" title="打印或另存为PDF（打印时隐藏工具栏）">🖨️ 打印 / PDF</button>
+    <div class="status-indicator">
+        <span>📄 可编辑·本地保存</span>
+        <span class="edit-mode-badge" id="editStatus" style="background: rgb(46, 74, 107);">只读模式</span>
+    </div>
+</div>
+
+<!-- 主文档容器，默认不可编辑，通过按钮开启contenteditable -->
+<div class="document" id="mainDocument" contenteditable="false">
+
+    <!-- 标题区域 -->
+    <h1>⚡ Jackery日本 · 高级营销咨询服务</h1>
+    <div class="subhead">
+        <span>亚马逊官方付费方案 · 深度利弊拆解</span>
+        <span style="font-weight:500;">电商负责人 · 内部决策参考</span>
+    </div>
+
+    <!-- 核心内容速览 -->
+    <div class="highlight-box avoid-break">
+        <div style="display:flex; align-items: center; gap:12px; margin-bottom:12px;">
+            <span style="background: #ff9900; width:10px; height:28px; border-radius:20px;"></span>
+            <h2 style="margin:0; border-left:none; padding-left:0; font-size:1.6rem;">服务核心交付物速览</h2>
+        </div>
+        <p style="margin-bottom: 1.2rem; font-size:1.05rem;">在讨论优缺点之前，先明确这项服务<strong>实际交付什么</strong>，以及对于Jackery的真实意义。</p>
+        <table style="margin-top:0.5rem;">
+            <thead>
+                <tr><th style="width:22%">交付类型</th><th style="width:38%">具体内容</th><th>对Jackery的实际意义</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>📊 数据资产</td><td>亚马逊内部用户购物路径数据库（Customer Journey）可视化看板、竞品ASIN对比</td><td>看清楚用户是“看了没买”还是“搜都没搜”<br>（全局洞察、优与AMC的广告洞察）</td></tr>
+                <tr><td>🎯 策略输出</td><td>基于数据的月度/年度报告、战略提案、优化建议</td><td>告诉我们应该往哪个方向打，只分析行动需我们自己</td></tr>
+                <tr><td>🚀 流量资源</td><td>亚马逊站内品牌专题页面制作、自动曝光位、邮件引流模块</td><td>给品牌在站内多开一个“官方橱窗”，邮件营销精准触达高意向客户但邮件发送数量不提供</td></tr>
+                <tr><td>🧠 人力支持</td><td>日本本土营销专家顾问的月度会议与咨询</td><td>配备一个懂日本市场的数据军师</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 优点部分 -->
+    <h2>✅ 优点详细拆解 · 对Jackery真正有价值的部分</h2>
+
+    <div class="avoid-break">
+        <h3>🔍 1. 数据洞察层面的“降维打击” <span style="font-weight:400; font-size:0.9rem; margin-left:1rem; color:#527a9b;">最核心价值</span></h3>
+        <p>对于高客单价、长决策周期的Jackery，<strong>转化漏斗的“断层”位置</strong>比销量数字重要得多。这项服务提供第三方工具无法触及的亚马逊后台真实数据。</p>
+        
+        <div class="value-prop">
+            <h4 style="margin-top:0;">📌 竞品胜率分析</h4>
+            <ul class="bullet-arrow">
+                <li><strong>具体功能：</strong>方案第19页、第31页——可知浏览过Jackery页面的客户，最终多少人去了哪个竞品ASIN下单，以及我们在直接对比时的“胜率”。</li>
+                <li><strong>Jackery场景：</strong>假设<code>Jackery 1000 Pro</code>访客在最后下单环节被<code>EcoFlow Delta 2</code>截流，是因为价格差？评分差？变体设置？目前完全靠猜，服务能给出确切答案。</li>
+            </ul>
+        </div>
+        <div class="value-prop">
+            <h4 style="margin-top:0;">📌 关键词层级瓶颈诊断</h4>
+            <ul class="bullet-arrow">
+                <li><strong>具体功能：</strong>第24页关键词SEO矩阵，可看到从「ポータブル電源」搜索到浏览、加购、出单，在哪个关键词转化路径上断裂。</li>
+                <li><strong>Jackery场景：</strong>可能「Jackery ソーラーパネル」流量大但转化低，原因或是兼容性说明不清。精准指导页面优化，而非盲目测词。</li>
+            </ul>
+        </div>
+        <div class="value-prop">
+            <h4 style="margin-top:0;">📌 站内外流量来源透明化</h4>
+            <ul class="bullet-arrow">
+                <li><strong>具体功能：</strong>第18页详细定义浏览量渠道（站内搜索、推荐、品牌店、站外邮件/社媒）。</li>
+                <li><strong>Jackery场景：</strong>评估YouTube测评视频到底为亚马逊带来多少有效浏览。若社媒转化率远低于站内搜索，立刻调整站外投放着陆策略。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="avoid-break" style="margin-top: 2rem;">
+        <h3>🏷️ 2. 官方背书的“流量特权”与品牌阵地建设</h3>
+        <p>这不是普通广告位，而是作为<strong>官方合作品牌</strong>获得的站内资源位。</p>
+        <div class="grid-2">
+            <div class="pro-card">
+                <span class="badge badge-pro">品牌专题页面</span>
+                <p style="margin-top:8px;"><strong>功能：</strong>第36-39页，可制作带视频、自动曝光、促销模块的品牌专题页。权威感远超普通A+。</p>
+                <p><strong>Jackery场景：</strong>防灾周或露营季，拥有名为 <em>「Jackery 防災対策特集」</em>的官方专题页，聚合热销排行，相当于站内<strong>不收费的次级品牌旗舰店</strong>+官方算法加持。</p>
+                <p class="footnote" style="margin-top:12px;">※虽然图文每3个月才更新，但长期品牌阵地价值显著。</p>
+            </div>
+            <div class="pro-card">
+                <span class="badge badge-pro">邮件营销触达</span>
+                <p style="margin-top:8px;"><strong>功能：</strong>第41页——可通过邮件触达特定用户群（浏览未购、已购未购配件）。</p>
+                <p><strong>Jackery场景：</strong>亚马逊替我们向<strong>浏览过Jackery页面但未购买</strong>或<strong>购买过电源但未购买配件</strong>的用户发邮件。对推广太阳能板、车载线等高利润配件是精准打击。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="avoid-break">
+        <h3>📈 3. 适配高客单价产品的LTV分析框架</h3>
+        <ul class="bullet-arrow">
+            <li><strong>具体功能：</strong>第22-23页客户终身价值模拟计算，不仅看复购，更看<strong>关联购买</strong>。</li>
+            <li><strong>Jackery场景：</strong>清晰计算一个购买<code>2000 Pro</code>的客户，全生命周期（含配件）贡献利润。明确LTV后，广告竞价更大胆——只要CPA低于LTV的30%，就敢放量投放。</li>
+            <li>虽然服务强调复购率（FMCG逻辑），但我们将LTV框架用于<strong>配件交叉销售与拉新成本控制</strong>，非常匹配。</li>
+        </ul>
+    </div>
+
+    <!-- 缺点部分 -->
+    <h2 style="margin-top: 3rem;">⚠️ 缺点与潜在风险 · 深度剖析</h2>
+    <p style="margin-bottom:1.2rem;">以下条款对Jackery而言可能是陷阱，必须逐条审视。</p>
+
+    <div class="avoid-break">
+        <h3>💰 1. 财务模型对Jackery存在“逆向惩罚”</h3>
+        <div class="con-card" style="margin-top:0;">
+            <span class="badge badge-con">条款原文（第48页）</span>
+            <p style="margin-top:12px;">月度固定费100万日元 + 变动费（上月销售额的0.3%），合计上限200万日元/月。</p>
+            <ul style="margin-top:10px;">
+                <li><strong>对Jackery而言：</strong>客单价极高，一台<code>3000 Pro</code>约40万日元，<span class="stat-highlight">每卖出一台额外支付1200日元</span>——这是纯增量抽成。</li>
+                <li><strong>案例推演：</strong>Prime Day当月自然流量爆发，即使该服务未起关键作用，仍要支付高额变动费。本质是亚马逊对头部高流水品牌征收的<strong>“数据税”</strong>。</li>
+                <li><strong>对比FMCG：</strong>卖1000日元日用品，0.3%仅3日元。收费模型为低单价高复购设计，对Jackery财务结构不友好。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="avoid-break">
+        <h3>🛠️ 2. “顾问嘴炮”与“落地执行”之间的巨大鸿沟</h3>
+        <div class="con-card">
+            <span class="badge badge-con">条款原文（第2页）：不提供代理作业</span>
+            <p style="margin-top:12px;">这是最大矛盾点。顾问告知：“A+页面移动端第3屏跳出率高，建议将‘2小时快充’前置到第1屏。”然后呢？</p>
+            <ul>
+                <li>谁来改图？排版？上传？美工排期两周，洞察价值在流失。</li>
+                <li><strong>Jackery特殊性：</strong>Listing修改需审核，流程长。付200万日元/月买来一堆<strong>来不及执行的PPT</strong>，是最大隐性成本。</li>
+                <li>我们可能陷入“有洞察、无产出”的尴尬。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="avoid-break">
+        <h3>🔄 3. 低频耐用品逻辑下的“服务内容错配”</h3>
+        <div class="con-card">
+            <span class="badge badge-con">方案原文重点：第5页、第21-23页大量篇幅讲“复购率”、“关心度持续提升”。</span>
+            <ul style="margin-top:12px;">
+                <li>电池/电源品类购买频次以年/十年计。对已购客户推送“关心度提升措施”效果差，甚至招反感。</li>
+                <li><strong>顾问惯性风险：</strong>日本专员大概率服务过化妆品/食品客户，若用SK-II逻辑做Jackery，可能建议月度会员折扣、唤醒邮件轰炸——<strong>稀释品牌高端专业形象</strong>。</li>
+                <li>我们必须强势引导：我们要的是<strong>拉新、抢占应急备灾场景心智</strong>，而非无效复购刺激。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="avoid-break">
+        <h3>🔒 4. 灵活性锁死与政策豁免权的幻觉</h3>
+        <div class="grid-2" style="margin-top:0.5rem;">
+            <div class="con-card" style="margin:0;">
+                <span class="badge badge-con">条款原文（第36页）</span>
+                <p><strong>专题页面图像文字每3个月更新1次；整体设计6个月更新1次。</strong></p>
+                <p>竞品若6月推出“买电源送户外冰箱”，我们专题页却无法及时反应，还在宣传春季露营。花了钱却显得反应迟钝。</p>
+            </div>
+            <div class="con-card" style="margin:0;">
+                <span class="badge badge-con">条款原文（第2页）</span>
+                <p><strong>无法变更Amazon政策/规则；加入本服务不会获得任何优惠措施。</strong></p>
+                <p>别幻想买“保护伞”。合规风险依然自己承担，误判关联等问题不会因为付费而豁免。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="avoid-break">
+        <h3>📭 5. 关键指标的“黑盒化”</h3>
+        <div class="con-card">
+            <span class="badge badge-con">条款原文（第41页注）：关于邮件的发送数量无法提供相关信息。</span>
+            <p style="margin-top:12px;">我们付钱做邮件营销，但不知道发给了1万人还是100人，打开率、点击率一概不知。无法评估该子功能ROI，属于典型黑盒服务，只能选择信或不信亚马逊算法。</p>
+        </div>
+    </div>
+
+    <!-- 总结对比表 -->
+    <div class="avoid-break" style="margin-top: 2.5rem;">
+        <h2>📋 优缺点总结对比表</h2>
+        <table>
+            <thead><tr><th style="width:20%">维度</th><th style="width:40%">优点 ✅</th><th style="width:40%">缺点 / 风险 ❌</th></tr></thead>
+            <tbody>
+                <tr><td>数据价值</td><td>独家竞品胜率、真实转化漏斗、关键词断层数据</td><td>数据报告格式可能固定，无法完全自定义</td></tr>
+                <tr><td>流量价值</td><td>官方专题页背书、站内精准邮件触达、额外曝光入口</td><td>曝光量不保证、邮件发送数据黑盒、更新周期极慢（3~6个月）</td></tr>
+                <tr><td>策略支持</td><td>日本本土视角、高客单价LTV计算框架</td><td>快消品逻辑惯性可能导致策略错配，需要强势引导</td></tr>
+                <tr><td>费用与ROI</td><td>按月支付，续约灵活（月度更新）</td><td><strong>对高客单价品类变相征收高额流水税</strong></td></tr>
+                <tr><td>执行落地</td><td>指明优化方向，数据驱动决策</td><td><strong>不代理作业</strong>，导致策略落地慢，内部成本高</td></tr>
+                <tr><td>合规与政策</td><td>—</td><td>明确无特权，不能用来解决账户安全问题</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 一句话总结 -->
+    <div class="highlight-box avoid-break" style="margin-top: 2rem; background: #f1f7fe; border-left-color: #1e3a5f;">
+        <p style="font-size: 1.2rem; font-weight: 500; margin:0;">
+        💡 一句话总结：用200万日元/月费买一个强大的亚马逊内部数据雷达，但要小心被流水抽成反噬，且所有好建议都得靠自己的团队去干苦力活执行。
+        </p>
+    </div>
+
+    <!-- 备注信息 -->
+    <div class="footnote" style="margin-top:2.5rem; border-top:2px solid #e9ecf0;">
+        <p style="display:flex; gap:16px; flex-wrap:wrap;">
+            <span>📎 基于《JP MS_XXX (Chinese Version).pdf》分析 · Jackery日本电商负责人内部版</span>
+            <span>🗓️ 报告日期: 2026年4月 · 可编辑源文件</span>
+            <span>⚙️ 打印优化: 分页不截断表格/卡片</span>
+        </p>
+    </div>
+</div><!-- end .document -->
+
+<script>
+    (function() {
+        "use strict";
+
+        const docElement = document.getElementById('mainDocument');
+        const toggleBtn = document.getElementById('toggleEditBtn');
+        const saveBtn = document.getElementById('saveHtmlBtn');
+        const editStatusSpan = document.getElementById('editStatus');
+
+        let isEditable = false;
+
+        // 切换编辑模式
+        function setEditable(state) {
+            if (state) {
+                docElement.setAttribute('contenteditable', 'true');
+                toggleBtn.innerHTML = '🔒 退出编辑';
+                editStatusSpan.textContent = '✍️ 编辑模式 (可直接修改文字)';
+                editStatusSpan.style.background = '#b85b00';
+            } else {
+                docElement.setAttribute('contenteditable', 'false');
+                toggleBtn.innerHTML = '✏️ 启用编辑';
+                editStatusSpan.textContent = '只读模式';
+                editStatusSpan.style.background = '#2e4a6b';
+            }
+            isEditable = state;
+        }
+
+        toggleBtn.addEventListener('click', function() {
+            setEditable(!isEditable);
+        });
+
+        // 保存功能：将当前整个文档（含最新编辑）保存为HTML文件
+        function saveAsHtml() {
+            // 获取当前文档完整HTML内容
+            const doctype = '<!DOCTYPE html>\n';
+            const html = document.documentElement.outerHTML;
+            
+            // 构建blob
+            const blob = new Blob([doctype + html], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Jackery_Amazon_Service_Analysis_${new Date().toISOString().slice(0,10)}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // 简单反馈
+            alert('✅ 文档已保存！文件名包含日期。\n如需再次编辑，请用浏览器打开该HTML。');
+        }
+
+        saveBtn.addEventListener('click', saveAsHtml);
+
+        // 可选：快捷键 Ctrl+S 保存 (但会与浏览器保存冲突，改为提示)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                saveAsHtml();
+            }
+        });
+
+        // 初始化状态（只读）
+        setEditable(false);
+
+        // 打印按钮已有onclick，无需额外处理。
+        // 确保打印时样式正确。
+    })();
+</script>
+
+<!-- 附加样式调整：编辑模式下保留视觉舒适度 -->
+<style>
+    /* 编辑时表格背景保持白色 */
+    .document[contenteditable="true"] td, 
+    .document[contenteditable="true"] th {
+        background: inherit;
+    }
+    .document[contenteditable="true"] .badge {
+        cursor: text;
+    }
+    /* 工具栏按钮点击反馈 */
+    .editor-toolbar button:active {
+        transform: scale(0.98);
+    }
+</style>
+
+
+</body></html>
